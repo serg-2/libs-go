@@ -11,8 +11,8 @@ require (
 	github.com/serg-2/rtcm_lib v0.0.0-20200507100813-3f5653d6cd2b
 	github.com/stianeikeland/go-rpio/v4 v4.6.0
 	github.com/tarm/serial v0.0.0-20180830185346-98f6abe2eb07
-	golang.org/x/crypto v0.58.0
-	golang.org/x/text v0.43.0
+	golang.org/x/crypto v0.59.0
+	golang.org/x/text v0.44.0
 )
 
 require (
@@ -32,8 +32,8 @@ require (
 	github.com/cohesion-org/deepseek-go v1.4.0
 	github.com/go-playground/validator/v10 v10.30.6
 	github.com/google/uuid v1.6.0
-	github.com/ollama/ollama v0.40.13
+	github.com/ollama/ollama v0.40.16
 	github.com/seppedelanghe/go-libraw v0.5.0
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78
-	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 )

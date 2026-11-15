@@ -26,7 +26,12 @@ func InitDSClient(
 	}
 
 	if modelToSet == "chat" {
-		l.model = deepseek.DeepSeekChat
+		// Super Old
+		// l.model = deepseek.DeepSeekChat
+		// Old
+		// l.model = deepseek.DeepSeekV4Flash
+		// New
+		l.model = "deepseek-flash"
 	} else {
 		log.Println("Can't understand DS model to set.")
 		return nil, false
