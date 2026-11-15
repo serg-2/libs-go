@@ -126,7 +126,7 @@ func getResonseFunctionOllama(l *LLMClient, id string) func(resp api.ChatRespons
 
 		tmpVal.finished = true
 		tmpVal.result = resp.Message.Content
-		tmpVal.duration = time.Now().Sub(tmpVal.startTime)
+		tmpVal.duration = time.Since(tmpVal.startTime)
 
 		l.requests.Add(id, tmpVal)
 		return nil

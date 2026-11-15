@@ -59,7 +59,7 @@ func waitForAnswerDS(
 				if ok == -1 {
 					log.Printf("Skipping tool request as function response: %s\n", respString)
 					currentRequest.result = "DONE WITH ERROR: " + respString
-					currentRequest.duration = time.Now().Sub(currentRequest.startTime)
+					currentRequest.duration = time.Since(currentRequest.startTime)
 					currentRequest.finished = true
 					l.requests.Add(id, currentRequest)
 					close(waitCh)
@@ -68,7 +68,7 @@ func waitForAnswerDS(
 				// Special case empty ok answer
 				if ok == 1 {
 					currentRequest.result = "DONE with empty answer"
-					currentRequest.duration = time.Now().Sub(currentRequest.startTime)
+					currentRequest.duration = time.Since(currentRequest.startTime)
 					currentRequest.finished = true
 					l.requests.Add(id, currentRequest)
 					close(waitCh)
@@ -78,7 +78,7 @@ func waitForAnswerDS(
 				// strict ok answer
 				if ok == 2 {
 					currentRequest.result = respString
-					currentRequest.duration = time.Now().Sub(currentRequest.startTime)
+					currentRequest.duration = time.Since(currentRequest.startTime)
 					currentRequest.finished = true
 					l.requests.Add(id, currentRequest)
 					close(waitCh)
@@ -116,7 +116,7 @@ func waitForAnswerDS(
 		}
 	}
 
-	currentRequest.duration = time.Now().Sub(currentRequest.startTime)
+	currentRequest.duration = time.Since(currentRequest.startTime)
 	currentRequest.finished = true
 	l.requests.Add(id, currentRequest)
 	close(waitCh)

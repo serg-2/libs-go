@@ -154,5 +154,5 @@ func (l *LLMClient) GetDurationStatus(id string) time.Duration {
 		return 0
 	}
 	tmpVal := tmpReq.(request)
-	return time.Now().Sub(tmpVal.startTime)
+	return time.Since(tmpVal.startTime)
 }

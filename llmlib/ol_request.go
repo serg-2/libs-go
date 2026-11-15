@@ -23,7 +23,7 @@ func waitForAnswerOllama(
 		tmpVal := l.requests.Get(id).(request)
 		tmpVal.finished = true
 		tmpVal.result = "Error in Chat handling: " + err.Error()
-		tmpVal.duration = time.Now().Sub(tmpVal.startTime)
+		tmpVal.duration = time.Since(tmpVal.startTime)
 		l.requests.Add(id, tmpVal)
 	}
 	close(waitCh)
