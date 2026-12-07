@@ -176,9 +176,10 @@ func SendLowLevelWithKeyboard(
 	targetChatId int64,
 	message string,
 	bot *tgbotapi.BotAPI,
-	keyboard tgbotapi.InlineKeyboardMarkup,
+	keyboard any,
 	parseMode string,
 ) {
+
 	//	log.Printf("Full Message Size: %d\n", len(message))
 	for len(message) > MAX_MESSAGE_SIZE {
 		// Warning! Beware of splitting runes!
@@ -195,8 +196,17 @@ func SendLowLevelWithKeyboard(
 	msg := tgbotapi.NewMessage(targetChatId, message)
 
 	// Check keyboard has buttons inside
-	if len(keyboard.InlineKeyboard) > 0 {
-		msg.ReplyMarkup = keyboard
+	switch v := keyboard.(type) {
+	case tgbotapi.InlineKeyboardMarkup:
+		if len(v.InlineKeyboard) > 0 && len(v.InlineKeyboard[0]) > 0 {
+			msg.ReplyMarkup = v
+		}
+	case tgbotapi.ReplyKeyboardMarkup:
+		if len(v.Keyboard) > 0 && len(v.Keyboard[0]) > 0 {
+			msg.ReplyMarkup = v
+		}
+	default:
+		log.Printf("UNKNOWN KEYBOARD INTERFACE: %v!!!", v)
 	}
 
 	if parseMode != "" {
