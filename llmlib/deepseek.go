@@ -32,6 +32,8 @@ func InitDSClient(
 		// l.model = deepseek.DeepSeekV4Flash
 		// New
 		l.model = "deepseek-flash"
+		// New
+		// l.model = "deepseek-v4-pro"
 	} else {
 		log.Println("Can't understand DS model to set.")
 		return nil, false
