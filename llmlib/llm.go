@@ -24,6 +24,7 @@ func (l *LLMClient) AddRequest(
 	previosMessages []SystemMessages,
 	tools []deepseek.Tool,
 	passedFunction PassedFunction,
+	overrideModel string,
 ) string {
 	// Validate system messages
 	if !validateSystemMessages(previosMessages) {
@@ -56,7 +57,7 @@ func (l *LLMClient) AddRequest(
 		)
 	} else if l.clientDS != nil {
 		go waitForAnswerDS(
-			getRequestDS(l, question, previosMessages, tools),
+			getRequestDS(l, question, previosMessages, tools, overrideModel),
 			ctx,
 			waitCh,
 			l,

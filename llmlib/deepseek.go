@@ -67,6 +67,7 @@ func getRequestDS(
 	question string,
 	previosMessages []SystemMessages,
 	tools []deepseek.Tool,
+	overrideModel string,
 ) *deepseek.ChatCompletionRequest {
 	requestMessages := getApiMessagesDS(l.systemRequestMessages)
 	// Add Previous
@@ -81,8 +82,13 @@ func getRequestDS(
 		Role:    "user",
 		Content: question,
 	})
+	var finalModel = l.model
+	if overrideModel != "" {
+		finalModel = overrideModel
+	}
+
 	return &deepseek.ChatCompletionRequest{
-		Model:    l.model,
+		Model:    finalModel,
 		Messages: requestMessages,
 		Tools:    tools,
 	}
