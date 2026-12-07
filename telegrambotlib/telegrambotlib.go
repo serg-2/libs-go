@@ -20,6 +20,11 @@ import (
 
 const MAXIMUM_TRACK_IN_PLAYLIST_SIZE = 7
 
+type PersistentReplyKeyboard struct {
+	tgbotapi.ReplyKeyboardMarkup
+	IsPersistent bool `json:"is_persistent,omitempty"`
+}
+
 // CheckAndGetCommand - Checks command and get it.
 func CheckAndGetCommand(message string, commandsP *[]CommandStruct) (string, []string) {
 	var command string
@@ -202,6 +207,10 @@ func SendLowLevelWithKeyboard(
 			msg.ReplyMarkup = v
 		}
 	case tgbotapi.ReplyKeyboardMarkup:
+		if len(v.Keyboard) > 0 && len(v.Keyboard[0]) > 0 {
+			msg.ReplyMarkup = v
+		}
+	case PersistentReplyKeyboard:
 		if len(v.Keyboard) > 0 && len(v.Keyboard[0]) > 0 {
 			msg.ReplyMarkup = v
 		}
